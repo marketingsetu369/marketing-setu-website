@@ -62,7 +62,7 @@ export function getPricingPlans(t: TranslationDictionary): PricingPlan[] {
       featured: true,
       name: t.plan_smart_name || "Category Smart Card",
       description: t.plan_smart_desc || "Industry-tailored template designed for your specific business category.",
-      price: t.plan_smart_price || "₹7,999",
+      price: t.plan_smart_price || "₹7,499",
       originalPrice: "₹11,999",
       discountBadge: "MOST POPULAR",
       whatsappMessage: `Hi MarketingSetu! I'd like to get the ${t.plan_smart_name || "Category Smart Card"} plan.`,
@@ -150,6 +150,6 @@ export const compareRows: CompareRow[] = [
   {
     feature: "Price / Year",
     plans: [false, false, false],
-    label: ["₹3,499", "₹7,999", "₹11,999"],
+    label: ["₹3,499", "₹7,499", "₹11,999"],
   },
 ];

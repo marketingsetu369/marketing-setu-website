@@ -184,7 +184,7 @@ export const en: TranslationDictionary = {
   plan_quick_desc: "Standard digital card template with automated customer messaging.",
   plan_smart_badge: "🚀 Category Special · Business Template",
   plan_smart_name: "Category Smart Card",
-  plan_smart_price: "₹7,999",
+  plan_smart_price: "₹7,499",
   plan_smart_desc: "Industry-tailored template designed for your specific business category.",
   plan_power_badge: "👑 Bespoke · Single Page Site",
   plan_power_name: "Custom 1-Page Website",
@@ -227,7 +227,7 @@ export const en: TranslationDictionary = {
   testi_2_text: "MarketingSetu makes it so easy to promote my beauty parlour and stay connected with customers. Our online visibility has improved, and we are getting more enquiries from local customers.",
   testi_2_role: "Owner, Amruta Beauty Parlour",
   testi_3_text: "MarketingSetu has made promoting our latest collections much easier. Customers can quickly discover our offers and products, and we are getting better engagement from our local audience.",
-  testi_3_role: "Owner, VIP Mens Wear",
+  testi_3_role: "Owner, Kumode Flower",
 
   // About Values
   about_val_1_title: "Digital Card — your main product",

@@ -53,86 +53,88 @@ export default function HomeFaq({ t }: HomeFaqProps) {
   };
 
   return (
-    <section id="faq" className="py-20 lg:py-24 bg-background border-t border-outline/30 scroll-mt-12">
-      <div className="max-w-[760px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="py-16 lg:py-24 bg-[#F5F5F5] scroll-mt-12">
+      <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Massive Headline matching Reference */}
         <div className="text-center mb-10 lg:mb-14">
-          <h2 className="font-bold text-4xl sm:text-5xl lg:text-6xl text-primary tracking-tight leading-none mb-3 font-sans">
+          <h2 className="font-bold text-4xl sm:text-5xl lg:text-[56px] text-black tracking-tight leading-none mb-3 font-sans">
             Frequently Asked
           </h2>
-          <p className="text-sm sm:text-base text-secondary font-medium">
-            Pricing questions, answered
+          <p className="text-sm sm:text-base text-gray-500 font-normal">
+            Everything you need to know about MarketingSetu
           </p>
         </div>
 
-        {/* Minimal Accordion Container with clean horizontal borders */}
-        <div className="border-t border-outline/50">
-          {faqs.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div key={idx} className="border-b border-outline/50">
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 py-5 lg:py-6 text-left cursor-pointer group"
-                >
-                  <span className="font-medium text-base sm:text-[17px] text-primary group-hover:text-brand-secondary transition-colors leading-snug">
-                    {item.question}
-                  </span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    aria-hidden="true"
-                    className={`shrink-0 text-primary transition-transform duration-200 ${
-                      isOpen ? "rotate-180" : ""
+        {/* Minimal Accordion Container with clean white card */}
+        <div className="bg-white rounded-[24px] lg:rounded-[32px] p-6 sm:p-10 lg:p-12 border border-black/[0.06] shadow-xs">
+          <div className="border-t border-gray-200">
+            {faqs.map((item, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div key={idx} className="border-b border-gray-200">
+                  <button
+                    type="button"
+                    onClick={() => toggle(idx)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between gap-4 py-5 lg:py-6 text-left cursor-pointer group"
+                  >
+                    <span className="font-semibold text-base sm:text-[17px] text-gray-900 group-hover:text-brand-main transition-colors leading-snug">
+                      {item.question}
+                    </span>
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 18 18"
+                      fill="none"
+                      aria-hidden="true"
+                      className={`shrink-0 text-gray-500 group-hover:text-gray-900 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    >
+                      <path
+                        d="M4.5 6.75L9 11.25L13.5 6.75"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <div
+                    className={`grid transition-all duration-200 ease-in-out ${
+                      isOpen ? "grid-rows-[1fr] opacity-100 pb-6" : "grid-rows-[0fr] opacity-0 pb-0"
                     }`}
                   >
-                    <path
-                      d="M4.5 6.75L9 11.25L13.5 6.75"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-
-                <div
-                  className={`grid transition-all duration-200 ease-in-out ${
-                    isOpen ? "grid-rows-[1fr] opacity-100 pb-6" : "grid-rows-[0fr] opacity-0 pb-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="pt-1 text-[14px] sm:text-[15px] text-secondary leading-relaxed font-normal">
-                      {typeof item.answer === "string" ? (
-                        <p>{item.answer}</p>
-                      ) : (
-                        <div>
-                          {item.answer.intro && <p className="mb-2">{item.answer.intro}</p>}
-                          {item.answer.items && (
-                            <ul className="list-disc pl-5 space-y-1">
-                              {item.answer.items.map((it, i) => (
-                                <li key={i}>{it}</li>
+                    <div className="overflow-hidden">
+                      <div className="pt-1 text-[14px] sm:text-[15px] text-gray-600 leading-relaxed font-normal">
+                        {typeof item.answer === "string" ? (
+                          <p>{item.answer}</p>
+                        ) : (
+                          <div>
+                            {item.answer.intro && <p className="mb-2">{item.answer.intro}</p>}
+                            {item.answer.items && (
+                              <ul className="list-disc pl-5 space-y-1">
+                                {item.answer.items.map((it, i) => (
+                                  <li key={i}>{it}</li>
+                                ))}
+                              </ul>
+                            )}
+                            {item.answer.paragraphs &&
+                              item.answer.paragraphs.map((p, i) => (
+                                <p key={i} className="mb-2">
+                                  {p}
+                                </p>
                               ))}
-                            </ul>
-                          )}
-                          {item.answer.paragraphs &&
-                            item.answer.paragraphs.map((p, i) => (
-                              <p key={i} className="mb-2">
-                                {p}
-                              </p>
-                            ))}
-                        </div>
-                      )}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

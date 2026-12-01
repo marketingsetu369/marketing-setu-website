@@ -19,6 +19,12 @@ export { default as FeatureShowcase } from "./FeatureShowcase";
 export { default as HomeFaq } from "./HomeFaq";
 export { default as HomeTestimonials } from "./HomeTestimonials";
 export { default as InstantCardGenerator } from "./InstantCardGenerator";
+export { default as BuildSteps } from "./BuildSteps";
+export { default as TestimonialQuote } from "./TestimonialQuote";
+export { default as Pricing } from "./Pricing";
+export { default as CtaBanner } from "./CtaBanner";
+export { default as PhoneShowcase } from "./PhoneShowcase";
+export { default as SalesInsightsShowcase } from "./SalesInsightsShowcase";
 export { useWhatsApp } from "./useWhatsApp";
 
 // Reusable UI Primitives
