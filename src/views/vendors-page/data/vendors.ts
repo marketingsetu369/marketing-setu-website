@@ -123,9 +123,32 @@ export const VENDOR_CATEGORIES: VendorCategory[] = [
     icon: "🍽️",
     accent: "from-blue-500 to-indigo-600",
   },
+  {
+    id: "electric-scooters",
+    name: "Electric Scooters",
+    tagline: "EV two-wheelers, test rides & service",
+    icon: "🛵",
+    accent: "from-emerald-500 to-cyan-600",
+  },
 ];
 
 export const VENDORS: VendorItem[] = [
+  {
+    id: "comptech-nira",
+    name: "Comptech Nira",
+    categoryId: "electric-scooters",
+    categoryName: "Electric Scooters",
+    city: "Nira, Pune",
+    rating: 4.9,
+    reviewCount: 185,
+    tagline: "Authorized Electric Scooter Showroom, Test Rides & EV Service",
+    coverImage:
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&auto=format&fit=crop&q=80",
+    websiteUrl: "https://marketingsetu.com/comptech-nira",
+    verified: true,
+    featured: true,
+    tags: ["Electric Scooters", "EV Showroom", "Test Ride & Service"],
+  },
   {
     id: "amruta-makeover",
     name: "Amruta Makeover",
