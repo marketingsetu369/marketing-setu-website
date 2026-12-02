@@ -43,6 +43,7 @@ export default function PageWrapper({ children }: PageWrapperProps) {
   const navLinks = [
     { label: t.nav_home, href: "/" },
     { label: t.nav_services, href: "/services" },
+    { label: "Vendors", href: "/vendors" },
     { label: t.nav_about, href: "/about" },
     { label: "Tips & Tutorials", href: "https://www.youtube.com/@marketingsetu", isExternal: true },
     { label: t.nav_blog, href: "/blog" },
