@@ -2,14 +2,14 @@ import fetchClient from "../apiClient";
 
 export interface BusinessPageData {
   slug?: string;
-  custom_url?: string;
-  theme_color_hex?: string;
+  customUrl?: string;
+  themeColorHex?: string;
   youtube_url?: string;
   language?: string;
   header?: {
-    logo_url?: string;
+    logoUrl?: string;
     business_name?: string;
-    business_category?: string;
+    businessCategory?: string;
     tagline?: string;
     description?: string;
   };
@@ -18,15 +18,15 @@ export interface BusinessPageData {
     email?: string;
     address?: string;
     whatsapp?: string;
-    maps_link?: string;
-    google_maps_url?: string;
+    mapsLink?: string;
+    googleMapsUrl?: string;
   };
   owner?: Array<{
     avatar_url?: string;
     name: string;
     title: string;
     bio: string;
-    happy_customers_count?: number;
+    happyCustomersCount?: number;
     experience_years?: number;
   }>;
   products?: Array<{
@@ -41,7 +41,7 @@ export interface BusinessPageData {
     image?: string;
     imageUrl?: string;
     images?: string[];
-    is_active?: boolean;
+    isActive?: boolean;
   }>;
   gallery?: string[];
   testimonials?: Array<{
@@ -53,7 +53,7 @@ export interface BusinessPageData {
     avatar_url?: string;
     avatar?: string;
   }>;
-  social_links?: Record<string, string>;
+  socialLinks?: Record<string, string>;
   created_at?: string;
   updated_at?: string;
 }

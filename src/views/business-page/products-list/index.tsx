@@ -39,7 +39,7 @@ export default function ProductsListView({ data, slug }: ProductsListViewProps) 
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
  
-  const primaryColor = data?.themeColorHex || data?.theme_color_hex || "#7265E3";
+  const primaryColor = data?.themeColorHex || "#7265E3";
   const businessName = data?.header?.businessName || "";
   const logoUrl = data?.header?.logoUrl || "";
  

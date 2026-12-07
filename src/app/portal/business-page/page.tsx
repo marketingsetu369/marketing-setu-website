@@ -144,7 +144,7 @@ export default function BusinessPageEditor() {
       image?: string;
       imageUrl?: string;
       images?: string[];
-      is_active?: boolean;
+      isActive?: boolean;
     }>
   >([]);
 
@@ -225,12 +225,12 @@ export default function BusinessPageEditor() {
           // 1. Header
           setBusinessName(bp.header?.business_name || "");
           setTagline(bp.header?.tagline || "");
-          setCategory(bp.header?.business_category || "");
+          setCategory(bp.header?.businessCategory || "");
           setDescription(bp.header?.description || "");
-          setLogoUrl(resolveImgUrl(bp.header?.logo_url));
+          setLogoUrl(resolveImgUrl(bp.header?.logoUrl));
           setSlug(bp.slug || "");
           setYoutubeUrl(bp.youtube_url || "");
-          setThemeColorHex(bp.theme_color_hex || "#7265E3");
+          setThemeColorHex(bp.themeColorHex || "#7265E3");
           setPageLanguage(bp.language || "en");
 
           // 2. Contact
@@ -238,7 +238,7 @@ export default function BusinessPageEditor() {
           setWhatsapp(bp.contact?.whatsapp || "");
           setEmail(bp.contact?.email || "");
           setAddress(bp.contact?.address || "");
-          setMapsLink(bp.contact?.maps_link || bp.contact?.google_maps_url || "");
+          setMapsLink(bp.contact?.mapsLink || bp.contact?.googleMapsUrl || "");
 
           // 3. Owner
           if (bp.owner && bp.owner.length > 0) {
@@ -247,16 +247,16 @@ export default function BusinessPageEditor() {
             setOwnerTitle(o.title || "");
             setOwnerBio(o.bio || "");
             setOwnerAvatarUrl(resolveImgUrl(o.avatar_url));
-            setHappyCustomersCount(o.happy_customers_count);
+            setHappyCustomersCount(o.happyCustomersCount);
             setExperienceYears(o.experience_years);
           }
 
           // 4. Social
-          if (bp.social_links) {
-            setFacebook(bp.social_links.facebook || "");
-            setInstagram(bp.social_links.instagram || "");
-            setYoutubeSocial(bp.social_links.youtube || "");
-            setTwitter(bp.social_links.twitter || "");
+          if (bp.socialLinks) {
+            setFacebook(bp.socialLinks.facebook || "");
+            setInstagram(bp.socialLinks.instagram || "");
+            setYoutubeSocial(bp.socialLinks.youtube || "");
+            setTwitter(bp.socialLinks.twitter || "");
           }
 
           // 5. Products
@@ -297,7 +297,7 @@ export default function BusinessPageEditor() {
                   images: Array.isArray(p.images)
                     ? p.images.map((img: any) => resolveImgUrl(img)).filter(Boolean)
                     : [],
-                  is_active: p.is_active ?? true,
+                  isActive: p.isActive ?? true,
                 };
               })
             );
@@ -437,7 +437,7 @@ export default function BusinessPageEditor() {
       image: productForm.image,
       imageUrl: productForm.image,
       images: productForm.image ? [productForm.image] : [],
-      is_active: true,
+      isActive: true,
     };
 
     if (editingProductIdx !== null) {
@@ -520,7 +520,7 @@ export default function BusinessPageEditor() {
                 title: ownerTitle,
                 bio: ownerBio,
                 avatar_url: ownerAvatarUrl,
-                happy_customers_count: happyCustomersCount ? Number(happyCustomersCount) : 0,
+                happyCustomersCount: happyCustomersCount ? Number(happyCustomersCount) : 0,
                 experience_years: experienceYears ? Number(experienceYears) : 0,
               },
             ]
@@ -560,7 +560,7 @@ export default function BusinessPageEditor() {
           image: prod.image || prod.imageUrl || "",
           imageUrl: prod.imageUrl || prod.image || "",
           images: prod.images || [],
-          is_active: prod.is_active ?? true,
+          isActive: prod.isActive ?? true,
         };
       });
 
@@ -578,26 +578,26 @@ export default function BusinessPageEditor() {
 
       const payload: Partial<BusinessPageData> = {
         slug: slug || undefined,
-        theme_color_hex: themeColorHex,
+        themeColorHex: themeColorHex,
         youtube_url: youtubeUrl,
         language: pageLanguage,
         header: {
           business_name: businessName,
           tagline,
-          business_category: category,
+          businessCategory: category,
           description,
-          logo_url: logoUrl,
+          logoUrl: logoUrl,
         },
         contact: {
           phone,
           whatsapp,
           email,
           address,
-          maps_link: mapsLink,
-          google_maps_url: mapsLink,
+          mapsLink: mapsLink,
+          googleMapsUrl: mapsLink,
         },
         owner: ownerPayload,
-        social_links: socialPayload,
+        socialLinks: socialPayload,
         products: formattedProducts,
         gallery: (gallery || []).map((g: any) =>
           typeof g === "string" ? { url: g, type: "image" } : { url: g.url || "", type: g.type || "image" }

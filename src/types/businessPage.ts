@@ -1,8 +1,8 @@
 import {
-  TrackAction,
-  SocialType,
   ContactIconType,
   ProductActionType,
+  SocialType,
+  TrackAction,
 } from "@/enums";
 
 // ── API Response Shape ─────────────────────────────────────────────────────
@@ -46,7 +46,6 @@ export interface BusinessPageOwner {
   bio: string;
   avatar_url?: string;
   avatarUrl?: string;
-  happy_customers_count?: number;
   happyCustomersCount?: number;
   experience_years?: number;
   experienceYears?: number;
@@ -65,7 +64,6 @@ export interface BusinessOffer {
   validTill?: string;
   valid_till?: string;
   isActive: boolean;
-  is_active?: boolean;
 }
 
 export interface BusinessPageSocialLinks {
@@ -77,9 +75,7 @@ export interface BusinessPageSocialLinks {
 
 export interface BusinessPageData {
   slug: string;
-  custom_url?: string;
   customUrl?: string;
-  theme_color_hex?: string;
   themeColorHex?: string;
   language?: string;
   youtube_url?: string | null;
@@ -87,7 +83,6 @@ export interface BusinessPageData {
   header?: BusinessPageHeader;
   contact?: BusinessPageContact;
   owner?: BusinessPageOwner[];
-  social_links?: BusinessPageSocialLinks;
   socialLinks?: BusinessPageSocialLinks;
   products?: ProductItem[];
   gallery?: Array<{ url: string; type?: string } | string>;
@@ -98,13 +93,11 @@ export interface BusinessPageData {
   // Legacy backward-compat accessors
   business_name?: string;
   businessName?: string;
-  business_category?: string;
   businessCategory?: string;
   about_us?: string;
   mobile_number?: string;
   email_address?: string;
   location_address?: string;
-  logo_url?: string;
   logoUrl?: string;
   facebook_link?: string;
   instagram_link?: string;
@@ -165,5 +158,6 @@ export interface SocialItem {
 }
 
 // Re-export enums for convenience — consumers can import from "@/types" instead of "@/enums"
-export { TrackAction, SocialType, ContactIconType, ProductActionType };
 export type { TrackActionType } from "@/utils/analytics";
+export { ContactIconType, ProductActionType, SocialType, TrackAction };
+

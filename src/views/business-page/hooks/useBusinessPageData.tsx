@@ -28,11 +28,11 @@ interface UseBusinessPageDataReturn {
 export function useBusinessPageData(data: BusinessPageData | null): UseBusinessPageDataReturn {
 
   const accentColor: AccentColor = useMemo(() => {
-    if (data?.theme_color_hex) {
-      return { primary: data.theme_color_hex, primaryRgb: hexToRgb(data.theme_color_hex) };
+    if (data?.themeColorHex) {
+      return { primary: data.themeColorHex, primaryRgb: hexToRgb(data.themeColorHex) };
     }
     return { primary: "#4f46e5", primaryRgb: "79, 70, 229" };
-  }, [data?.theme_color_hex]);
+  }, [data?.themeColorHex]);
 
   const quickActions: QuickActionItem[] = useMemo(() => {
     if (!data) return [];

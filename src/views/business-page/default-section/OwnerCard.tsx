@@ -12,7 +12,7 @@ interface Owner {
   name?: string;
   title?: string;
   bio?: string;
-  happy_customers_count?: number;
+  happyCustomersCount?: number;
   experience_years?: number;
 }
 
@@ -91,7 +91,7 @@ export default function OwnerCard({ ownerList }: OwnerCardProps) {
           <div className="bg-white rounded-[16px] py-5 px-2 grid grid-cols-2 text-center items-center mt-3">
             <div>
               <p className="text-xl font-semibold leading-tight" style={{ color: primaryColor, fontFamily: fontHeader }}>
-                {owner.happy_customers_count || 140}+
+                {owner.happyCustomersCount || 140}+
               </p>
               <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mt-0.5">{t("bp_owner_happy_customers")}</p>
             </div>

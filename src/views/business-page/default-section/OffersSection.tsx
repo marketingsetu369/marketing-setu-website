@@ -21,7 +21,7 @@ export default function OffersSection({
   sectionClass = "",
 }: OffersSectionProps) {
   // Filter active offers
-  const activeOffers = offers.filter((o) => o.isActive !== false && o.is_active !== false);
+  const activeOffers = offers.filter((o) => o.isActive !== false);
 
   if (!showOffers || activeOffers.length === 0) {
     return null;
