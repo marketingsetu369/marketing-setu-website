@@ -237,6 +237,8 @@ export default function BusinessView({ data, slug }: BusinessViewProps) {
               whatsapp={contact.whatsapp}
               phone={contact.phone}
             />
+            {/* ── Public Booked Dates & Slots (Real-time Availability) ── */}
+            <BookingsAvailabilitySection slug={slug} />
             <VideoSection youtubeUrl={data?.youtubeUrl} sectionClass={section("video")} />
             <ProductsSection products={products} slug={slug} sectionClass={section("products")} onEnquire={openProductEnquiry} />
             <GallerySection gallery={gallery} onImageClick={setActiveImageIndex} />
@@ -265,9 +267,6 @@ export default function BusinessView({ data, slug }: BusinessViewProps) {
               address={contact.address}
               businessName={header.businessName}
             />
-
-            {/* ── Public Booked Dates & Slots (Real-time Availability) ── */}
-            <BookingsAvailabilitySection slug={slug} />
 
             {/* ── MarketingSetu Advertisement Link ── */}
             <BusinessFooter />

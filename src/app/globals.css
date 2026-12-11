@@ -5,12 +5,12 @@
   --font-handwriting: var(--font-caveat), cursive;
 
   /* Brand */
-  --color-brand-lighter: #E6EDF5;
-  --color-brand-light: rgba(0, 48, 88, 0.05);
-  --color-brand-main: #003058;
-  --color-brand-secondary: #089848;
-  --color-brand-dark: #002240;
-  --color-brand-darker: #00172B;
+  --color-brand-lighter: #EEECFC;
+  --color-brand-light: rgba(114, 101, 227, 0.08);
+  --color-brand-main: #7265E3;
+  --color-brand-secondary: #36B37E;
+  --color-brand-dark: #584BC9;
+  --color-brand-darker: #3D329E;
 
   /* Info */
   --color-info-lighter: #CAFDF5;
@@ -91,6 +91,7 @@
    Everything else lives statically in @theme above.
 ─────────────────────────────────────────────────────────────── */
 @layer base {
+
   html,
   body {
     cursor: url(/assets/cursors/mouse-pointer.svg) 1 1, auto;
@@ -193,6 +194,7 @@ body {
     letter-spacing: -0.025em;
     color: var(--text-primary);
   }
+
   @media (min-width: 640px) {
     h1 {
       font-size: 2.25rem;
@@ -206,6 +208,7 @@ body {
     letter-spacing: -0.02em;
     color: var(--text-primary);
   }
+
   @media (min-width: 640px) {
     h2 {
       font-size: 1.75rem;
@@ -477,14 +480,17 @@ input[type=number] {
 }
 
 @keyframes vertical-scroll {
+
   0%,
   15% {
     transform: translateY(0);
   }
+
   48%,
   65% {
     transform: translateY(calc(-100% + 460px));
   }
+
   92%,
   100% {
     transform: translateY(0);

@@ -41,6 +41,16 @@ export function BookingsAvailabilitySection({ slug }: { slug: string }) {
 
   const [mounted, setMounted] = useState(false);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [isRequestOpen, setIsRequestOpen] = useState(false);
+  const [reqName, setReqName] = useState("");
+  const [reqPhone, setReqPhone] = useState("");
+  const [reqDate, setReqDate] = useState(() => new Date().toISOString().split("T")[0]);
+  const [reqStart, setReqStart] = useState("10:00");
+  const [reqEnd, setReqEnd] = useState("12:00");
+  const [reqNotes, setReqNotes] = useState("");
+  const [reqSubmitting, setReqSubmitting] = useState(false);
+  const [reqSuccess, setReqSuccess] = useState(false);
+  const [reqError, setReqError] = useState("");
   const [currentMonthDate, setCurrentMonthDate] = useState(() => new Date());
   const [selectedDayBookings, setSelectedDayBookings] = useState<{
     dateStr: string;
@@ -203,16 +213,30 @@ export function BookingsAvailabilitySection({ slug }: { slug: string }) {
           </div>
 
           {/* VIEW CALENDAR BUTTON ON TOP */}
-          <button
-            onClick={() => setIsCalendarOpen(true)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold text-white shadow-xs hover:opacity-95 transition-all cursor-pointer shrink-0"
-            style={{ backgroundColor: primaryColor }}
-          >
-            <span>View Calendar</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-white/25 font-bold">
-              {slots.length}
-            </span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setReqSuccess(false);
+                setReqError("");
+                setIsRequestOpen(true);
+              }}
+              style={{ borderColor: primaryColor, color: primaryColor }}
+              className="px-3 py-1.5 rounded-xl border bg-white text-xs font-semibold hover:bg-gray-50 transition-all cursor-pointer"
+            >
+              + Request
+            </button>
+            <button
+              onClick={() => setIsCalendarOpen(true)}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold text-white shadow-xs hover:opacity-95 transition-all cursor-pointer shrink-0"
+              style={{ backgroundColor: primaryColor }}
+            >
+              <span>View Calendar</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-white/25 font-bold">
+                {slots.length}
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* ── BELOW: Horizontal Scroll of Upcoming Event Details ── */}
@@ -519,6 +543,127 @@ export function BookingsAvailabilitySection({ slug }: { slug: string }) {
                 Done
               </button>
             </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {mounted && isRequestOpen && createPortal(
+        <div
+          className="fixed inset-0 z-[9999] bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+          onClick={() => setIsRequestOpen(false)}
+        >
+          <div
+            className="bg-white rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-gray-900">Request Advance Booking</h3>
+              <button
+                type="button"
+                onClick={() => setIsRequestOpen(false)}
+                className="text-gray-400 hover:text-gray-600 text-lg font-bold px-2"
+              >
+                ✕
+              </button>
+            </div>
+
+            {reqSuccess ? (
+              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+                Booking request submitted! It is marked as <strong>Tentative</strong> until the business confirms it.
+              </div>
+            ) : (
+              <form
+                className="space-y-3"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!reqName.trim() || !reqPhone.trim() || !reqDate) {
+                    setReqError("Please enter name, phone, and date.");
+                    return;
+                  }
+                  setReqSubmitting(true);
+                  setReqError("");
+                  try {
+                    const base = process.env.NEXT_PUBLIC_API_URL || "https://api.marketingsetu.com";
+                    const res = await fetch(`${base}/api/v1/business-page/public/${slug}/bookings/request`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        customerName: reqName.trim(),
+                        customerPhone: reqPhone.trim(),
+                        bookingDate: reqDate,
+                        startTime: reqStart,
+                        endTime: reqEnd,
+                        notes: reqNotes.trim() || undefined,
+                      }),
+                    });
+                    if (!res.ok) throw new Error("Failed to submit request");
+                    setReqSuccess(true);
+                    setReqName("");
+                    setReqPhone("");
+                    setReqNotes("");
+                  } catch {
+                    setReqError("Could not submit request. Please try again.");
+                  } finally {
+                    setReqSubmitting(false);
+                  }
+                }}
+              >
+                {reqError && <p className="text-xs text-red-600">{reqError}</p>}
+                <input
+                  type="text"
+                  placeholder="Your Name *"
+                  value={reqName}
+                  onChange={(e) => setReqName(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm"
+                  required
+                />
+                <input
+                  type="tel"
+                  placeholder="Mobile Number *"
+                  value={reqPhone}
+                  onChange={(e) => setReqPhone(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm"
+                  required
+                />
+                <input
+                  type="date"
+                  value={reqDate}
+                  onChange={(e) => setReqDate(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm"
+                  required
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="time"
+                    value={reqStart}
+                    onChange={(e) => setReqStart(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm"
+                  />
+                  <input
+                    type="time"
+                    value={reqEnd}
+                    onChange={(e) => setReqEnd(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm"
+                  />
+                </div>
+                <textarea
+                  placeholder="Notes (optional)"
+                  value={reqNotes}
+                  onChange={(e) => setReqNotes(e.target.value)}
+                  rows={2}
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm"
+                />
+                <button
+                  type="submit"
+                  disabled={reqSubmitting}
+                  style={{ backgroundColor: primaryColor }}
+                  className="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 disabled:opacity-60 cursor-pointer"
+                >
+                  {reqSubmitting ? "Submitting..." : "Submit Request"}
+                </button>
+              </form>
+            )}
           </div>
         </div>,
         document.body

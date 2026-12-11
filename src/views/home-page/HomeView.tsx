@@ -61,7 +61,7 @@ export default function HomeView() {
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-10">
               <button
                 onClick={() => openWhatsApp("Hi MarketingSetu, I would like to get started with the ₹199 plan!")}
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 bg-black hover:bg-gray-800 text-white font-semibold text-sm sm:text-base rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 bg-brand-main hover:bg-brand-dark text-white font-semibold text-sm sm:text-base rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer"
               >
                 <span>Get Started — for Free</span>
                 <svg className="w-4 h-4 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
