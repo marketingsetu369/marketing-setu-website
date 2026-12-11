@@ -31,37 +31,23 @@ export function getImageUrl(input?: any): string {
     process.env.NEXT_PUBLIC_API_URL || "https://api.marketingsetu.com"
   ).replace(/\/$/, "");
 
-  // If it's a relative path starting with /uploads
-  if (trimmed.startsWith("/uploads/")) {
-    return `${apiUrl}${trimmed}`;
-  }
-
-  // If it contains /uploads/ (from localhost, emulator 10.0.2.2, 127.0.0.1, or prod)
+  // If it contains /uploads/ (relative, localhost, emulator, or server IP), normalize to apiUrl
   const match = trimmed.match(/\/uploads\/(.+)$/);
   if (match && match[1]) {
     if (
+      trimmed.startsWith("/") ||
       trimmed.includes("localhost") ||
       trimmed.includes("10.0.2.2") ||
       trimmed.includes("127.0.0.1") ||
-      trimmed.startsWith("/")
+      trimmed.includes("93.127.198.18")
     ) {
       return `${apiUrl}/uploads/${match[1]}`;
     }
-    return trimmed;
+    return trimmed.replace(/^http:\/\//, "https://");
   }
 
   // External HTTP/HTTPS URLs (e.g. S3, Cloudinary, etc.)
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-    if (
-      trimmed.includes("localhost") ||
-      trimmed.includes("10.0.2.2") ||
-      trimmed.includes("127.0.0.1")
-    ) {
-      const uMatch = trimmed.match(/\/uploads\/(.+)$/);
-      if (uMatch && uMatch[1]) {
-        return `${apiUrl}/uploads/${uMatch[1]}`;
-      }
-    }
     return trimmed.replace(/^http:\/\//, "https://");
   }
 
