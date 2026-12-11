@@ -196,7 +196,7 @@ export function BookingsAvailabilitySection({ slug }: { slug: string }) {
     <div className="pt-2 pb-6 px-4 md:px-8">
       {/* ── Top Header with "View Calendar" Button ── */}
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex flex-col items-start gap-3">
           <div className="flex items-center gap-2.5">
             <span
               className="w-2.5 h-2.5 rounded-full"
@@ -557,7 +557,7 @@ export function BookingsAvailabilitySection({ slug }: { slug: string }) {
             className="bg-white rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex flex-col items-start gap-3">
               <h3 className="text-base font-bold text-gray-900">Request Advance Booking</h3>
               <button
                 type="button"
