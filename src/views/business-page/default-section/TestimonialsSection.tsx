@@ -44,7 +44,7 @@ export default function TestimonialsSection({
   if (testimonials.length === 0 || !active) return null;
 
   const authorName = active.name || active.author_name || "";
-  const authorAvatar = active.avatar || active.avatar_url || active.photo || active.image || "";
+  const authorAvatar = active.avatarUrl || active.avatar || active.avatar_url || active.photo || active.image || "";
   const reviewText = active.comment || active.content || active.text || "";
 
   return (
@@ -59,12 +59,33 @@ export default function TestimonialsSection({
       {/* Active card */}
       <div className="relative w-full max-w-md bg-white rounded-[32px] px-8 pb-10 pt-16 shadow-card flex flex-col items-center mb-0">
         {/* Overlapping Avatar */}
-        <div className="absolute -top-14 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full overflow-hidden bg-white ring-6 ring-[var(--color-gray-50)] shadow-sm">
-          <img
-            src={getImageUrl(authorAvatar)}
-            alt={authorName}
-            className="w-full h-full object-cover rounded-full animate-fade-in-up"
-          />
+        <div className="absolute -top-14 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full overflow-hidden bg-white ring-6 ring-[var(--color-gray-50)] shadow-sm flex items-center justify-center">
+          {authorAvatar ? (
+            <img
+              src={getImageUrl(authorAvatar)}
+              alt={authorName}
+              className="w-full h-full object-cover rounded-full animate-fade-in-up"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+                const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                if (fallback) fallback.style.display = "flex";
+              }}
+            />
+          ) : null}
+          <div
+            style={{
+              display: authorAvatar ? "none" : "flex",
+              backgroundColor: "color-mix(in srgb, var(--primary-color, #7265E3) 12%, white)",
+              color: "var(--primary-color, #7265E3)",
+            }}
+            className="w-full h-full rounded-full items-center justify-center text-2xl font-bold uppercase"
+          >
+            {authorName
+              .split(" ")
+              .map((p: string) => p[0])
+              .join("")
+              .slice(0, 2) || "U"}
+          </div>
         </div>
 
         <StarRating rating={Number(active.rating) || 5} />

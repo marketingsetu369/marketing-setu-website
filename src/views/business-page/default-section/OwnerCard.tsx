@@ -8,7 +8,7 @@ import { useBusinessPageTheme } from "../common/BusinessPageContext";
 import { getImageUrl } from "../common/utils";
 
 interface Owner {
-  avatar_url?: string;
+  avatarUrl?: string;
   name?: string;
   title?: string;
   bio?: string;
@@ -34,9 +34,9 @@ export default function OwnerCard({ ownerList }: OwnerCardProps) {
           <div className="bg-white rounded-[24px] p-5 shadow-card">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full overflow-hidden relative border border-gray-100 flex-shrink-0">
-                {owner.avatar_url ? (
+                {(owner as any).avatarUrl ? (
                   <img
-                    src={getImageUrl(owner.avatar_url)}
+                    src={getImageUrl((owner as any).avatarUrl)}
                     alt={owner.name}
                     className="w-full h-full object-cover"
                   />

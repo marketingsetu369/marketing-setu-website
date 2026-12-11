@@ -93,7 +93,7 @@ export default function OffersSection({
                 borderColor:
                   "color-mix(in srgb, var(--primary-color, #7265E3) 25%, transparent)",
               }}
-              className="min-w-[270px] sm:min-w-[300px] shrink-0 snap-start relative group rounded-2xl p-4 border hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+              className="w-[80%] sm:w-[300px] shrink-0 snap-start relative group rounded-2xl p-4 border hover:shadow-md transition-all duration-200 flex flex-col justify-between"
             >
               <div>
                 {/* Header row: Badge & Validity */}
