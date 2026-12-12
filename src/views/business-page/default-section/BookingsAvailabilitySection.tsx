@@ -35,7 +35,13 @@ function formatSlotRange(slot: PublicBookingSlot): string {
   return slot.displaySlot || "";
 }
 
-export function BookingsAvailabilitySection({ slug }: { slug: string }) {
+export function BookingsAvailabilitySection({
+  slug,
+  showRequestButton = true,
+}: {
+  slug: string;
+  showRequestButton?: boolean;
+}) {
   const { primaryColor } = useBusinessPageTheme();
   const { slots, loading } = usePublicBookings(slug);
 
@@ -190,7 +196,7 @@ export function BookingsAvailabilitySection({ slug }: { slug: string }) {
     year: "numeric",
   });
 
-  if (loading || slots.length === 0) return null;
+  if (loading) return null;
 
   return (
     <div className="pt-2 pb-6 px-4 md:px-8">
@@ -214,18 +220,20 @@ export function BookingsAvailabilitySection({ slug }: { slug: string }) {
 
           {/* VIEW CALENDAR BUTTON ON TOP */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setReqSuccess(false);
-                setReqError("");
-                setIsRequestOpen(true);
-              }}
-              style={{ borderColor: primaryColor, color: primaryColor }}
-              className="px-3 py-1.5 rounded-xl border bg-white text-xs font-semibold hover:bg-gray-50 transition-all cursor-pointer"
-            >
-              + Request
-            </button>
+            {showRequestButton && (
+              <button
+                type="button"
+                onClick={() => {
+                  setReqSuccess(false);
+                  setReqError("");
+                  setIsRequestOpen(true);
+                }}
+                style={{ borderColor: primaryColor, color: primaryColor }}
+                className="px-3 py-1.5 rounded-xl border bg-white text-xs font-semibold hover:bg-gray-50 transition-all cursor-pointer"
+              >
+                + Request
+              </button>
+            )}
             <button
               onClick={() => setIsCalendarOpen(true)}
               className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold text-white shadow-xs hover:opacity-95 transition-all cursor-pointer shrink-0"

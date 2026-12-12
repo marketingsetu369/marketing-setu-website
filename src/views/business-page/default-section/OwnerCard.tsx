@@ -34,20 +34,29 @@ export default function OwnerCard({ ownerList }: OwnerCardProps) {
           <div className="bg-white rounded-[24px] p-5 shadow-card">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full overflow-hidden relative border border-gray-100 flex-shrink-0">
-                {(owner as any).avatarUrl ? (
-                  <img
-                    src={getImageUrl((owner as any).avatarUrl)}
-                    alt={owner.name}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div
-                    className="w-full h-full rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: primaryLight, color: primaryColor }}
-                  >
-                    <HugeiconsIcon icon={UserIcon} size={20} />
-                  </div>
-                )}
+                {(() => {
+                  const avatarSrc = getImageUrl(
+                    (owner as any).avatarUrl ||
+                      (owner as any).avatar_url ||
+                      (owner as any).avatar ||
+                      (owner as any).imageUrl ||
+                      (owner as any).photo
+                  );
+                  return avatarSrc ? (
+                    <img
+                      src={avatarSrc}
+                      alt={owner.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div
+                      className="w-full h-full rounded-full flex items-center justify-center"
+                      style={{ backgroundColor: primaryLight, color: primaryColor }}
+                    >
+                      <HugeiconsIcon icon={UserIcon} size={20} />
+                    </div>
+                  );
+                })()}
               </div>
               <div className="flex-grow">
                 <div className="flex items-center gap-1.5 flex-nowrap max-w-full">

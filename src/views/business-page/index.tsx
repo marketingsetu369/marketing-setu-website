@@ -238,7 +238,10 @@ export default function BusinessView({ data, slug }: BusinessViewProps) {
               phone={contact.phone}
             />
             {/* ── Public Booked Dates & Slots (Real-time Availability) ── */}
-            <BookingsAvailabilitySection slug={slug} />
+            <BookingsAvailabilitySection
+              slug={slug}
+              showRequestButton={data?.showBookingsSection ?? (data as any)?.show_bookings_section ?? true}
+            />
             <VideoSection youtubeUrl={data?.youtubeUrl} sectionClass={section("video")} />
             <ProductsSection products={products} slug={slug} sectionClass={section("products")} onEnquire={openProductEnquiry} />
             <GallerySection gallery={gallery} onImageClick={setActiveImageIndex} />

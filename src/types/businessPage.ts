@@ -89,6 +89,7 @@ export interface BusinessPageData {
   testimonials?: any[];
   show_offers_section?: boolean;
   showOffersSection?: boolean;
+  showBookingsSection?: boolean;
   offers?: BusinessOffer[];
   // Legacy backward-compat accessors
   business_name?: string;
