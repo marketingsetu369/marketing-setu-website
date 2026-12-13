@@ -11,6 +11,7 @@ interface Testimonial {
   author_name?: string;
   avatar?: string;
   avatar_url?: string;
+  avatarUrl?: string;
   photo?: string;
   image?: string;
   rating?: number;
