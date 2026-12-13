@@ -203,13 +203,13 @@ export function BookingsAvailabilitySection({
       {/* ── Top Header with "View Calendar" Button ── */}
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-xs">
         <div className="flex flex-col items-start gap-3">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-start gap-2.5 w-full">
             <span
-              className="w-2.5 h-2.5 rounded-full"
+              className="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0"
               style={{ backgroundColor: primaryColor }}
             />
-            <div>
-              <h3 className="text-sm font-bold text-gray-900 tracking-tight">
+            <div className="min-w-0 flex-1">
+              <h3 className="text-sm font-bold text-gray-900 tracking-tight whitespace-nowrap truncate">
                 Availability & Booked Dates
               </h3>
               <p className="text-xs text-gray-500">
